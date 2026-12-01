@@ -103,7 +103,7 @@
 }
 
 .register-scan--searching .register-scan__status {
-  background: #fff4d6;
+  background: #ffffff;
   color: #8a5300; /* dark marigold: readable on the pale gold */
 }
 
@@ -205,7 +205,7 @@
   z-index: 2;
   height: var(--scan-row);
   border-radius: 4px;
-  background: #fff4d6;
+  background: #ffffff;
   box-shadow:
     inset 4px 0 0 var(--scan-beam),
     0 0 0 1px rgba(238, 155, 0, 0.55);

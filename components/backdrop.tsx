@@ -223,8 +223,10 @@ const sceneFor = (path: string): SceneName => SCENE_FOR.find(([prefix]) => path 
 export function Backdrop() {
   const path = usePathname() ?? "/";
   const chosen = pick(path);
+  // Plain white pages: no wash, waves or drawings behind the content.
   if (!chosen) return null;
-  const [motif, tone, inside] = chosen;
+  return null;
+  const [motif, tone, inside] = chosen as NonNullable<typeof chosen>;
   // Inside the site, each page stands on its own flat blue picture of waves, spheres and
   // pills (components/scene.tsx), so signing in doesn't feel like another site.
   if (inside)

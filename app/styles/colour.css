@@ -274,7 +274,7 @@
 }
 
 .notif--new {
-  background: #fff8e1;
+  background: #ffffff;
   box-shadow: inset 4px 0 0 var(--color-gold);
 }
 
@@ -289,7 +289,7 @@
 /* Follow: a gold outline, apart from Connect's navy (one-way, lighter). */
 .button--follow {
   border-color: var(--color-gold);
-  background: #fff8e1;
+  background: #ffffff;
   color: #0a2a57;
 }
 
@@ -312,7 +312,7 @@
 }
 
 :root .site-nav nav a:hover {
-  background: #fff3d6;
+  background: #ffffff;
   color: #0a2a57;
 }
 
@@ -398,7 +398,7 @@
 }
 
 :root .app-bar__tab[aria-current="page"] {
-  background: #fff3d6;
+  background: #ffffff;
   color: #0a2a57;
 }
 
@@ -422,14 +422,14 @@
 }
 
 :root .app-menu__item[aria-current="page"] {
-  background: #fff3d6;
+  background: #ffffff;
   box-shadow: inset 3px 0 0 var(--color-gold);
 }
 
 /* The phone's bottom bar: the current tab on a tinted tile too. */
 :root .tab-bar a[aria-current="page"] {
   border-radius: 12px;
-  background: #fff3d6;
+  background: #ffffff;
   color: #0a2a57;
 }
 
@@ -470,7 +470,7 @@
 
 :root .back-link:hover {
   border-color: var(--color-gold);
-  background: #fff3d6;
+  background: #ffffff;
 }
 
 :root[data-theme="dark"] .back-link {
@@ -616,7 +616,7 @@
     radial-gradient(circle at 15% 20%, rgba(255, 180, 0, 0.28), transparent 45%),
     radial-gradient(circle at 85% 25%, rgba(224, 36, 47, 0.18), transparent 45%),
     radial-gradient(circle at 50% 100%, rgba(22, 163, 74, 0.18), transparent 50%),
-    linear-gradient(160deg, #fff8e1, #eef4ff);
+    linear-gradient(160deg, #ffffff, #eef4ff);
   border: 1px solid #ffd77a;
 }
 
