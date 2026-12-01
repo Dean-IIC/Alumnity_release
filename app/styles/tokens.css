@@ -8,47 +8,48 @@
  */
 :root {
   /* ---------- Colour ---------- */
-  --color-paper: #f5f7fa;
+  --color-paper: #f7f6f2;
   --color-paper-raised: #ffffff;
   --color-paper-glass: rgba(255, 255, 255, 0.85);
   /* Paper laid over a photo (an album's name band, a caption): ink-soft on it stays above
      4.5 : 1 even over a black photo. */
   --color-paper-veil: rgba(255, 255, 255, 0.92);
   --color-ink: #172033;
-  --color-ink-muted: #5b6576;
-  --color-ink-soft: #4a5568; /* kickers and notes */
-  --color-red: #0a2a57; /* the pen, the headline, the swoosh */
-  --color-blue: #123e7c; /* the wordmark, primary actions, links */
-  --color-blue-deep: #0a2a57;
-  --color-gold: #ffb400;
-  --color-gold-text: #c86400; /* gold for large text: 4.0 : 1 on paper (the brand gold is only 2.8) */
+  --color-ink-muted: #475569;
+  --color-ink-soft: #475569; /* kickers and notes */
+  --color-red: #172554; /* brand navy: headlines and titles */
+  --color-blue: #4338ca; /* action indigo: primary actions, links, active navigation, focus */
+  --color-blue-deep: #3730a3; /* action hover */
+  --color-gold: #eef2ff; /* was brand gold; now the indigo tint: selected filters, soft fills */
+  --color-gold-text: #b45309; /* gold for large text: 4.0 : 1 on paper (the brand gold is only 2.8) */
   /* Gold small enough to read: for labels in gold (5.6 : 1 on paper-raised). */
-  --color-gold-small: #b45309;
+  --color-gold-small: #b45309; /* campus gold: milestone and featured labels */
   /* Green: "yes", done, connected, joined. The fourth ink, so the page isn't only blue and gold. */
-  --color-green: #1f6f43; /* 6.4 : 1 on paper */
+  --color-green: #166534; /* 6.4 : 1 on paper */
   --color-wash-green: #e4f3ea;
   /* The college's navy, the same in light and dark: for a band that is always dark. */
-  --color-navy: #0a2a57;
+  --color-navy: #172554;
   /* The reactions' stamps: a pale wash of each ink behind its drawing. */
   --color-wash-red: #fae7eb;
-  --color-wash-gold: #fcf0da;
-  --color-wash-blue: #e8eff9;
-  --color-wash-amber: #fcf0da;
+  --color-wash-gold: #fffbeb;
+  --color-wash-blue: #eef2ff;
+  --color-wash-amber: #fffbeb;
   --color-ink-amber: #b45309; /* the Insightful stamp's ink and label: 6.1 : 1 */
-  --color-fill-red: rgba(10, 42, 87, 0.08);
-  --color-fill-blue: rgba(18, 62, 124, 0.06); /* a seal's inner circle */
-  --color-seal-ground: #e8eff9; /* behind initials, where there's no photo */
-  --color-notice: #fcf0da; /* a notice from the college, pinned above the feed */
+  --color-fill-red: rgba(23, 37, 84, 0.08);
+  --color-fill-blue: rgba(67, 56, 202, 0.07); /* a seal's inner circle */
+  --color-seal-ground: #eef2ff; /* behind initials, where there's no photo */
+  --color-notice: #fffbeb; /* a notice from the college, pinned above the feed */
   --color-notice-edge: rgba(242, 169, 0, 0.55);
-  --color-band: #e8eff9; /* the band across the top of your card */
+  --color-band: #eef2ff; /* the band across the top of your card */
   --color-bar: rgba(255, 255, 255, 0.97); /* the phone's tab bar, over the page */
   --color-error-on-night: #f0a59c;
   /* A real red, for errors and counts only (headings are navy, the college's). */
-  --color-danger: #b42318;
+  --color-danger: #b91c1c;
   /* The crest's red, bright: small labels, counts, the month on a date. 4.7 : 1 on white. */
   --color-bright-red: #e0242f;
-  --color-line: #e1e6ee;
-  --color-border: #d5dce7;
+  --color-line: #e2e8f0;
+  --color-border: #e2e8f0;
+  --color-input: #64748b; /* visible input boundaries */
   --color-focus: var(--color-blue);
   /* The lightbox: photos are seen on a dark ground, not on paper. */
   --color-night: #1c1410;
@@ -62,25 +63,25 @@
   /* --font-sans and --font-serif are set by next/font in app/layout.tsx. */
   --font-ui: var(--font-sans), Arial, sans-serif; /* IBM Plex Sans, the college site's face */
   --font-voice: var(--font-serif), Georgia, serif; /* IBM Plex Sans Bold: headings (the college's, not a serif) */
-  --font-wordmark: var(--font-wordmark-face), var(--font-ui); /* DM Sans Bold: the "alumnity." logo only */
+  --font-wordmark: var(--font-serif), var(--font-ui); /* DM Sans Bold: the "alumnity." logo only */
 
   --text-icon: 1rem; /* arrows and glyphs beside text */
   --text-icon-large: 1.25rem; /* arrows on their own, in round buttons */
   --text-fine: 0.8125rem; /* 13 px: captions on photos, small card details */
   --text-label: 0.75rem; /* 12 px, uppercase and tracked */
   --text-small: 0.875rem; /* 14 px: navigation, notes, footer */
-  --text-button: 0.9375rem; /* 15 px */
-  --text-body: clamp(1.0625rem, 1.25vw, 1.1875rem); /* 17–19 px */
-  --text-caption: 1.5rem; /* 24 px, serif: captions and section names */
-  --text-card: 1.3rem; /* 21 px, serif: a card's name */
+  --text-button: 0.875rem; /* 14 / 20 px */
+  --text-body: 1rem; /* 16 / 24 px */
+  --text-caption: 1.375rem; /* 22 / 30 px: section headings */
+  --text-card: 1rem; /* 16 / 24 px, semibold: a card's title */
   --text-title: clamp(1.5rem, 3vw, 2.5rem);
   --text-display: clamp(3rem, 6vw, 6rem); /* 48–96 px */
-  --text-page-title: clamp(1.9rem, 3.4vw, 2.6rem); /* 30–42 px: every inner page, as the college site's */
+  --text-page-title: clamp(1.625rem, 2.4vw + 1rem, 2rem); /* 26 px mobile, 32 px desktop */
   --text-display-narrow: clamp(2.6rem, 12.5vw, 4.5rem);
 
   --leading-display: 0.98;
   --leading-snug: 1.1;
-  --leading-body: 1.6;
+  --leading-body: 1.5;
   --leading-compact: 1.4; /* short lines: captions, notices */
   --tracking-label: 0.14em;
   --tracking-display: -0.015em;
@@ -109,8 +110,8 @@
   --radius-card: 12px;
   --radius-photo: 8px; /* a photo inside a card or grid */
   --seam: 3px; /* the paper showing between photos in a mosaic */
-  --shadow-button: 0 12px 28px rgba(20, 63, 104, 0.2);
-  --shadow-button-hover: 0 16px 30px rgba(20, 63, 104, 0.28);
+  --shadow-button: 0 2px 6px rgba(23, 37, 84, 0.18);
+  --shadow-button-hover: 0 4px 10px rgba(23, 37, 84, 0.24);
   /* Floating menus only (a post's menu, the reactions, @mention names): they lie over the
      page and must read as above it. Cards and sheets never have a shadow. */
   --shadow-pop: 0 10px 26px rgba(10, 42, 87, 0.14);
@@ -130,8 +131,8 @@
 
   /* ---------- Layout ---------- */
   /* One grid for everything: nav, hero, footer and every page to come. */
-  --container: 1200px;
-  --gutter: clamp(20px, 5vw, 64px);
+  --container: 1280px;
+  --gutter: 16px; /* 24 px from 900 px up, see spec.css */
   --nav-height: 96px;
   --tap-target: 44px;
 
@@ -161,9 +162,9 @@
   --color-ink-muted: #a3adbd;
   --color-ink-soft: #b7c1d1;
   --color-red: #f1f5fb;
-  --color-blue: #8fb8f0;
-  --color-blue-deep: #c7dbf7;
-  --color-gold: #ffb400;
+  --color-blue: #a5b4fc;
+  --color-blue-deep: #c7d2fe;
+  --color-gold: #3730a3;
   --color-gold-text: #f5be3d;
   --color-gold-small: #f5be3d;
   --color-green: #7fe0a6;
@@ -192,35 +193,35 @@
 /* Pages drawn for paper stay on paper, whatever the theme. */
 .force-light {
   color-scheme: light;
-  --color-paper: #f5f7fa;
+  --color-paper: #f7f6f2;
   --color-paper-raised: #ffffff;
   --color-paper-glass: rgba(255, 255, 255, 0.85);
   --color-paper-veil: rgba(255, 255, 255, 0.92);
   --color-ink: #172033;
-  --color-ink-muted: #5b6576;
-  --color-ink-soft: #4a5568;
-  --color-red: #0a2a57;
-  --color-blue: #123e7c;
-  --color-blue-deep: #0a2a57;
-  --color-gold: #ffb400;
-  --color-gold-text: #c86400;
+  --color-ink-muted: #475569;
+  --color-ink-soft: #475569;
+  --color-red: #172554;
+  --color-blue: #4338ca;
+  --color-blue-deep: #3730a3;
+  --color-gold: #eef2ff;
+  --color-gold-text: #b45309;
   --color-gold-small: #b45309;
-  --color-green: #1f6f43;
+  --color-green: #166534;
   --color-wash-red: #fae7eb;
-  --color-wash-gold: #fcf0da;
-  --color-wash-blue: #e8eff9;
-  --color-wash-amber: #fcf0da;
+  --color-wash-gold: #fffbeb;
+  --color-wash-blue: #eef2ff;
+  --color-wash-amber: #fffbeb;
   --color-wash-green: #e4f3ea;
   --color-ink-amber: #b45309;
-  --color-fill-red: rgba(10, 42, 87, 0.08);
-  --color-fill-blue: rgba(18, 62, 124, 0.06);
-  --color-seal-ground: #e8eff9;
-  --color-notice: #fcf0da;
+  --color-fill-red: rgba(23, 37, 84, 0.08);
+  --color-fill-blue: rgba(67, 56, 202, 0.07);
+  --color-seal-ground: #eef2ff;
+  --color-notice: #fffbeb;
   --color-notice-edge: rgba(242, 169, 0, 0.55);
-  --color-band: #e8eff9;
+  --color-band: #eef2ff;
   --color-bar: rgba(255, 255, 255, 0.97);
-  --color-line: #e1e6ee;
-  --color-border: #d5dce7;
+  --color-line: #e2e8f0;
+  --color-border: #e2e8f0;
   background: var(--color-paper);
   color: var(--color-ink);
 }

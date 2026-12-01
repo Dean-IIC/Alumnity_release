@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import { INTRO_PREFERENCE_SCRIPT } from "../lib/intro-preference";
 import { THEME_SCRIPT } from "../lib/theme";
 import { Backdrop } from "../components/backdrop";
 import { CardMotion } from "../components/card-motion";
 import "./globals.css";
 
-// Self-hosted by Next at build time: no render-blocking request to Google on load.
-// IBM Plex Sans, the college site's own face (hkbkce.in): this is its alumni network.
-const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
-// Headings: the same face in bold only, so every heading set in the "voice" renders bold
-// without each rule having to ask for it.
-const serif = IBM_Plex_Sans({ subsets: ["latin"], weight: "700", variable: "--font-serif", display: "swap" });
+// Self-hosted by Next at build time. Per the UI/UX spec: Inter for interface text,
+// Manrope (bold) for titles and prominent names.
+const sans = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
+const serif = Manrope({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-serif", display: "swap" });
 
 const SITE = process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3004");
 
