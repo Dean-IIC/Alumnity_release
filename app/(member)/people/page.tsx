@@ -69,7 +69,11 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
   const registerShown = results.cards.length - memberCards;
 
   return (
-    <AppPage user={me} current="people" title="Network" intro="Classmates, seniors and mentors from HKBK. You only see what each person chose to show.">
+    <AppPage user={me} current="people" title="Directory" intro="Search by name, company or role. You only see what each person chose to show.">
+      <nav className="dir-views" aria-label="Directory views">
+        <Link href={peopleHref({ ...query, help: undefined })} aria-current={query.help !== "mentor" ? "page" : undefined}>All alumni</Link>
+        <Link href={peopleHref({ ...query, help: "mentor" })} aria-current={query.help === "mentor" ? "page" : undefined}>Mentors</Link>
+      </nav>
       <PeopleSearch query={query} branches={BRANCHES} myBatch={myBatch} />
       {aiReady() && <AiPeopleSearch typed={query.q} />}
 

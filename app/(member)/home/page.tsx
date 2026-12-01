@@ -49,13 +49,14 @@ const PAGE = 15;
 const SHORTCUTS = [
   { href: "/groups", label: "Groups", icon: "group" },
   { href: "/batch", label: "Your batch", icon: "batch" },
-  { href: "/ask", label: "Ask a senior", icon: "ask" },
-  { href: "/board", label: "HKBK board", icon: "briefcase" },
+  { href: "/ask", label: "Mentorship", icon: "ask" },
+  { href: "/board", label: "Opportunities", icon: "briefcase" },
   { href: "/events", label: "Events", icon: "event" },
   { href: "/causes", label: "Causes", icon: "heart" },
   { href: "/connections", label: "Connections", icon: "connections" },
   { href: "/me/activity", label: "Your activity", icon: "bell" },
-  { href: "/people", label: "Network", icon: "people" }
+  { href: "/people", label: "Directory", icon: "people" },
+  { href: "/messages", label: "Inbox", icon: "message" }
 ] as const;
 
 /** Where to begin, when the feed is quiet. */
@@ -236,6 +237,21 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         {/* ----- The feed ----- */}
         <div className="feed-layout__main">
           <h1 className="sr-only">Home</h1>
+          {/* Discovery first (spec): finding alumni and a mentor, before anything else. */}
+          <section className="discover" aria-label="Discover">
+            <Link className="discover__card discover__card--primary" href="/people">
+              <Icon name="search" size={22} />
+              <span><strong>Find alumni</strong><small>Search by name, company or role</small></span>
+            </Link>
+            <Link className="discover__card" href="/people?help=mentor">
+              <Icon name="ask" size={22} />
+              <span><strong>Find a mentor</strong><small>Alumni open to mentoring</small></span>
+            </Link>
+            <Link className="discover__card discover__inbox" href="/messages">
+              <Icon name="message" size={22} />
+              <span><strong>Inbox</strong><small>Your conversations</small></span>
+            </Link>
+          </section>
           <StoriesBar reels={reelData} me={meFace} />
           <nav className="explore-chips" aria-label="Explore">
             {SHORTCUTS.map((s) => (

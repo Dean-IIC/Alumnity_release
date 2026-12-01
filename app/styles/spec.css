@@ -136,3 +136,53 @@ h3, .card__title, [class*="card"] h3 { font-size: 1rem; line-height: 1.5; font-w
 .field__error, [role="alert"] { color: var(--color-danger); }
 :root[data-theme="dark"] .button--primary { background: #6366f1; border-color: #6366f1; color: #fff; }
 :root[data-theme="dark"] .button--primary:hover { background: #818cf8; }
+
+/* ======================= Navigation and layout ======================= */
+
+/* Desktop top bar: brand, search, main navigation, then Inbox, Notifications and profile. */
+.app-bar__inner { gap: var(--space-4); min-height: 64px; }
+.app-bar__search { flex: 0 1 320px; border-radius: 10px; border-color: var(--color-input); background: var(--color-paper-raised); }
+.app-bar__nav { margin-left: var(--space-3); gap: var(--space-1); align-items: stretch; }
+.app-bar__tab { display: flex; align-items: center; min-width: 0; min-height: 64px; padding: 0 var(--space-3); font-size: 0.875rem; color: var(--color-ink-muted); }
+.app-bar__tab[aria-current="page"] { color: var(--color-blue); }
+.app-bar__tab[aria-current="page"]::after { left: var(--space-3); right: var(--space-3); height: 3px; background: var(--color-blue); }
+.app-bar__label { position: static; width: auto; height: auto; clip-path: none; overflow: visible; font-size: 0.875rem; }
+.app-bar__tools { display: flex; gap: var(--space-1); align-items: center; margin-left: auto; }
+.app-bar__tool { position: relative; display: grid; place-items: center; width: var(--tap-target); height: var(--tap-target); border-radius: 50%; color: var(--color-ink-muted); cursor: pointer; list-style: none; }
+.app-bar__tool::-webkit-details-marker { display: none; }
+.app-bar__tool:hover { background: var(--color-gold); color: var(--color-blue); }
+.app-bar__tool[aria-current="page"] { color: var(--color-blue); background: var(--color-gold); }
+.app-bar__tool .icon, .app-bar__tool .app-bar__icon .icon { color: inherit; }
+:root .app-bar__tool .icon.icon { color: inherit; }
+.app-bar__badge { top: 2px; left: auto; right: -6px; }
+.app-bar__me { display: block; }
+.app-menu__panel { background: var(--color-paper-raised); box-shadow: var(--shadow-pop); }
+
+/* Directory views and Home's discovery shortcuts. */
+.dir-views { display: flex; gap: var(--space-2); margin: 0 0 var(--space-4); }
+.dir-views a { display: inline-flex; align-items: center; min-height: var(--tap-target); padding: 0 var(--space-4); border: 1px solid var(--color-input); border-radius: var(--radius-pill); background: var(--color-paper-raised); color: var(--color-ink); font-size: 0.875rem; font-weight: 600; }
+.dir-views a[aria-current="page"] { border-color: var(--color-blue); background: var(--color-gold); color: var(--color-blue-deep); }
+.discover { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); margin-bottom: var(--space-4); }
+.discover__card { display: flex; gap: var(--space-3); align-items: center; min-height: 72px; padding: var(--space-3) var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-card); background: var(--color-paper-raised); color: var(--color-ink); }
+.discover__card span { display: grid; }
+.discover__card strong { font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.discover__card small { color: var(--color-ink-muted); font-size: 0.875rem; line-height: 1.43; }
+.discover__card .icon { flex: none; color: var(--color-blue); }
+.discover__card:hover { border-color: var(--color-blue); }
+.discover__card--primary { background: var(--color-blue); border-color: var(--color-blue); color: #fff; }
+.discover__card--primary small, .discover__card--primary .icon { color: #fff; opacity: 0.92; }
+.discover__card--primary:hover { background: var(--color-blue-deep); }
+.discover__inbox { display: none; } /* desktop has Inbox in the top bar; Home carries a shortcut on phones */
+
+/* Home on wide screens: narrow profile column, main updates, side column. */
+.feed-layout--home { max-width: var(--container); }
+
+@media (max-width: 860px) {
+  .discover { grid-template-columns: 1fr; }
+  .discover__inbox { display: flex; }
+  .app-bar__tab--home, .app-bar__tab--directory, .app-bar__tab--opportunities, .app-bar__tab--events, .app-bar__nav { display: none; }
+  .app-bar__tool--inbox { display: none; }
+  .app-bar__tools { gap: 0; }
+  .app-bar__search { flex: 1 1 auto; }
+  .tab-bar a { min-height: var(--tap-target); font-size: 0.75rem; }
+}

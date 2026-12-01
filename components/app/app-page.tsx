@@ -7,7 +7,7 @@ import "../../app/styles/social.css";
 import "../../app/styles/app-bar.css";
 
 /** The bar's own places don't need a way back; every other section page goes back to Home. */
-const MAIN: Section[] = ["home", "people", "groups", "messages", "notifications"];
+const MAIN: Section[] = ["home", "people", "board", "events", "messages", "notifications", "me"];
 const sectionBack = (section: Section) => (MAIN.includes(section) ? undefined : { href: "/home", label: "Home" });
 
 export type Section = "home" | "people" | "connections" | "messages" | "ask" | "events" | "groups" | "causes" | "board" | "notifications" | "desk" | "batch" | "me";
