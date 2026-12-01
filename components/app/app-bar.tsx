@@ -19,21 +19,19 @@ import { MenuMark, NavLink } from "./nav-link";
 
 export type Counts = { connections: number; messages: number; notifications: number };
 
-const MAIN: { key: string; href: string; label: string; icon: IconName; count?: keyof Counts; match?: string[] }[] = [
+const MAIN: { key: string; href: string; label: string; icon: IconName; match?: string[] }[] = [
   { key: "home", href: "/home", label: "Home", icon: "home", match: ["/home", "/notes"] },
-  { key: "people", href: "/people", label: "Network", icon: "people", count: "connections" },
-  { key: "groups", href: "/groups", label: "Groups", icon: "group" },
-  { key: "messages", href: "/messages", label: "Messages", icon: "message", count: "messages" },
-  { key: "notifications", href: "/notifications", label: "Notifications", icon: "bell", count: "notifications" }
+  { key: "directory", href: "/people", label: "Directory", icon: "people", match: ["/people", "/batch", "/connections"] },
+  { key: "opportunities", href: "/board", label: "Opportunities", icon: "briefcase", match: ["/board", "/openings"] },
+  { key: "events", href: "/events", label: "Events", icon: "event" }
 ];
 
+/* Everything else lives in the profile menu, under "Explore". Mentorship is reached from Home
+   and as a Directory view. */
 export const MORE: { href: string; label: string; icon: IconName; note: string }[] = [
-  { href: "/ask", label: "Ask a senior", icon: "ask", note: "Get answers from alumni who can help" },
-  { href: "/board", label: "HKBK board", icon: "briefcase", note: "Jobs, internships and notices checked by the college" },
-  { href: "/events", label: "Events", icon: "event", note: "Reunions, talks, college days" },
+  { href: "/ask", label: "Mentorship", icon: "ask", note: "Ask a senior for guidance" },
+  { href: "/groups", label: "Groups", icon: "group", note: "Your class, club or city" },
   { href: "/causes", label: "Causes", icon: "heart", note: "Give to scholarships and people in need" },
-  { href: "/batch", label: "Your batch", icon: "batch", note: "Everyone from your year" },
-  { href: "/connections", label: "Connections", icon: "connections", note: "Your connections and connection requests" },
   { href: "/gallery", label: "Gallery", icon: "photo", note: "Photos of HKBK over the years" },
   { href: "/news", label: "News & videos", icon: "event", note: "College news, alumni stories and videos" }
 ];
@@ -73,7 +71,7 @@ export function AppBar({ user, counts, photoId }: { user: User; counts: Counts; 
             Search people
           </label>
           <Icon name="search" size={18} />
-          <input id="app-search" name="q" type="search" placeholder="Search people, companies, skills" maxLength={100} autoComplete="off" />
+          <input id="app-search" name="q" type="search" placeholder="Search people, companies, roles" maxLength={100} autoComplete="off" />
           <span className="app-bar__search-short" aria-hidden="true">
             Search
           </span>
@@ -82,70 +80,74 @@ export function AppBar({ user, counts, photoId }: { user: User; counts: Counts; 
         <nav className="app-bar__nav" aria-label="Main">
           {MAIN.map((m) => (
             <NavLink key={m.key} href={m.href} match={m.match} className={`app-bar__tab app-bar__tab--${m.key}`}>
-              <span className="app-bar__icon">
-                <Icon name={m.icon} size={24} />
-                {m.count && <Badge n={counts[m.count]} of={m.count} />}
-              </span>
               <span className="app-bar__label">{m.label}</span>
             </NavLink>
           ))}
+        </nav>
 
-          <details className="app-menu app-bar__more">
-            <MenuMark className="app-bar__tab" match={MORE.map((m) => m.href)}>
-              <span className="app-bar__icon">
-                <Icon name="grid" size={24} />
-              </span>
-              <span className="app-bar__label">More</span>
+        <div className="app-bar__tools">
+          <NavLink href="/messages" className="app-bar__tool app-bar__tool--inbox" aria-label="Inbox">
+            <span className="app-bar__icon">
+              <Icon name="message" size={22} />
+              <Badge n={counts.messages} of="messages" />
+            </span>
+          </NavLink>
+          <NavLink href="/notifications" className="app-bar__tool" aria-label="Notifications">
+            <span className="app-bar__icon">
+              <Icon name="bell" size={22} />
+              <Badge n={counts.notifications} of="notifications" />
+            </span>
+          </NavLink>
+
+          <details className="app-menu app-bar__me">
+            <MenuMark className="app-bar__tool app-bar__tool--me" match={["/me", "/settings", "/desk", ...MORE.map((m) => m.href)]}>
+              <Avatar name={user.name} photoId={photoId} size={32} />
+              <span className="sr-only">Your profile menu</span>
             </MenuMark>
             <div className="app-menu__panel app-menu__panel--wide">
-              {MORE.map((m) => (
-                <NavLink key={m.href} href={m.href} className="app-menu__item">
-                  <Icon name={m.icon} size={22} />
-                  <span>
-                    <strong>{m.label}</strong>
-                    <small>{m.note}</small>
-                  </span>
+              <NavLink href="/me" className="app-menu__item app-menu__item--me">
+                <Avatar name={user.name} photoId={photoId} size={44} />
+                <span>
+                  <strong>{user.name}</strong>
+                  <small>See your profile</small>
+                </span>
+              </NavLink>
+              <NavLink href="/me/edit" className="app-menu__item">
+                <Icon name="you" size={22} />
+                <span>Edit profile</span>
+              </NavLink>
+              <NavLink href="/me/activity" className="app-menu__item">
+                <Icon name="bell" size={22} />
+                <span>Your activity</span>
+              </NavLink>
+              <NavLink href="/connections" className="app-menu__item">
+                <Icon name="connections" size={22} />
+                <span>Connections</span>
+              </NavLink>
+              <NavLink href="/settings" className="app-menu__item">
+                <Icon name="settings" size={22} />
+                <span>Settings and privacy</span>
+              </NavLink>
+              {isModerator(user) && (
+                <NavLink href="/desk" className="app-menu__item">
+                  <Icon name="shield" size={22} />
+                  <span>Administration</span>
                 </NavLink>
-              ))}
-              {/* Your own links, here as well as under You: a phone has no You menu up here (its tab
-                  bar's You goes straight to your page), and on a laptop a blind test looked here. */}
-              <div className="app-menu__you" role="group" aria-label="You">
-                <NavLink href="/me/edit" className="app-menu__item">
-                  <Icon name="you" size={22} />
-                  <span>
-                    <strong>Edit your page</strong>
-                  </span>
-                </NavLink>
-                {/* On a phone these were nowhere (they're in the laptop's You menu and Home's
-                    left column, neither shown on a phone): a blind test couldn't find them. */}
-                <NavLink href="/me/activity" className="app-menu__item">
-                  <Icon name="bell" size={22} />
-                  <span>
-                    <strong>Your activity</strong>
-                    <small>Views, reactions and comments on your posts</small>
-                  </span>
-                </NavLink>
-                {isModerator(user) && (
-                  <NavLink href="/desk" className="app-menu__item">
-                    <Icon name="shield" size={22} />
+              )}
+              <div className="app-menu__you" role="group" aria-label="Explore">
+                {MORE.map((m) => (
+                  <NavLink key={m.href} href={m.href} className="app-menu__item">
+                    <Icon name={m.icon} size={22} />
                     <span>
-                      <strong>College desk</strong>
-                      <small>Reports, members and the college's pages</small>
+                      <strong>{m.label}</strong>
+                      <small>{m.note}</small>
                     </span>
                   </NavLink>
-                )}
-                <NavLink href="/settings" className="app-menu__item">
-                  <Icon name="settings" size={22} />
-                  <span>
-                    <strong>Settings</strong>
-                    <small>Password, notifications, dark mode</small>
-                  </span>
-                </NavLink>
-                <LogOutButton className="app-menu__item app-menu__logout">
-                  <Icon name="logout" size={22} />
-                </LogOutButton>
+                ))}
               </div>
-              {/* The pages about Alumnity: Home has no footer, so they're here too (and in its right column). */}
+              <LogOutButton className="app-menu__item app-menu__logout">
+                <Icon name="logout" size={22} />
+              </LogOutButton>
               <nav className="app-menu__about" aria-label="About Alumnity">
                 {ABOUT_LINKS.filter(([href]) => href !== "/gallery").map(([href, label]) => (
                   <Link key={href} href={href}>
@@ -155,80 +157,37 @@ export function AppBar({ user, counts, photoId }: { user: User; counts: Counts; 
               </nav>
             </div>
           </details>
-
-          <details className="app-menu app-bar__me">
-            <MenuMark className="app-bar__tab" match={["/me", "/settings", "/desk"]}>
-              <span className="app-bar__icon">
-                <Avatar name={user.name} photoId={photoId} size={28} />
-              </span>
-              <span className="app-bar__label">You</span>
-            </MenuMark>
-            <div className="app-menu__panel">
-              <NavLink href="/me" className="app-menu__item app-menu__item--me">
-                <Avatar name={user.name} photoId={photoId} size={44} />
-                <span>
-                  <strong>{user.name}</strong>
-                  <small>See your page</small>
-                </span>
-              </NavLink>
-              <NavLink href="/me/edit" className="app-menu__item">
-                <Icon name="you" size={22} />
-                <span>Edit your page</span>
-              </NavLink>
-              <NavLink href="/me/activity" className="app-menu__item">
-                <Icon name="bell" size={22} />
-                <span>Your activity</span>
-              </NavLink>
-              <NavLink href="/settings" className="app-menu__item">
-                <Icon name="settings" size={22} />
-                <span>Settings and notifications</span>
-              </NavLink>
-              {isModerator(user) && (
-                <NavLink href="/desk" className="app-menu__item">
-                  <Icon name="shield" size={22} />
-                  <span>College desk</span>
-                </NavLink>
-              )}
-              <LogOutButton className="app-menu__item app-menu__logout">
-                <Icon name="logout" size={22} />
-              </LogOutButton>
-            </div>
-          </details>
-        </nav>
+        </div>
       </div>
       <MenuCloser />
     </header>
   );
 }
 
-/** On a phone: the five places people go most, always in reach of a thumb. */
+/** On a phone: Home, Directory, Opportunities, Events and Me, always in reach of a thumb. */
 export function TabBar({ counts }: { counts: Counts }) {
+  void counts; // Inbox and notifications live in the top bar, with their counts.
   return (
     <nav className="tab-bar" aria-label="Bottom bar">
       <NavLink href="/home" match={["/home", "/notes"]}>
         <Icon name="home" size={24} />
         Home
       </NavLink>
-      <NavLink href="/people">
+      <NavLink href="/people" match={["/people", "/batch", "/connections"]}>
         <Icon name="people" size={24} />
-        Network
-        <Badge n={counts.connections} of="connections" />
+        Directory
       </NavLink>
-      {/* Named, like the rest: a bare + was never tried by the blind test, looking to post. */}
-      <a href="/home#compose">
-        <span className="tab-bar__post">
-          <Icon name="plus" size={22} />
-        </span>
-        Post
-      </a>
-      <NavLink href="/messages">
-        <Icon name="message" size={24} />
-        Messages
-        <Badge n={counts.messages} of="messages" />
+      <NavLink href="/board" match={["/board", "/openings"]}>
+        <Icon name="briefcase" size={24} />
+        Opportunities
+      </NavLink>
+      <NavLink href="/events">
+        <Icon name="event" size={24} />
+        Events
       </NavLink>
       <NavLink href="/me" match={["/me", "/settings"]}>
         <Icon name="you" size={24} />
-        You
+        Me
       </NavLink>
     </nav>
   );
