@@ -211,3 +211,19 @@ strong, b { font-weight: 600; }
 h3, .card__title { font-weight: 600; }
 .wf-muted, small, .field__hint, label { font-weight: 400; }
 .field label, .field > span { font-weight: 500; }
+
+/* Specificity fixes (app-bar.css loads after this file for signed-in pages). */
+:root .discover__card--primary { background: var(--color-blue); border-color: var(--color-blue); color: #fff; }
+:root .discover__card--primary:hover { background: var(--color-blue-deep); }
+:root .discover__card--primary strong, :root .discover__card--primary small, :root .discover__card--primary .icon { color: #fff; }
+:root .app-bar__me { display: block; }
+@media (max-width: 860px) {
+  :root .app-bar__nav, :root .app-bar__tool--inbox { display: none; }
+  :root .app-bar__search { flex: 1 1 auto; max-width: none; min-width: 0; }
+  :root .app-bar__tools { margin-left: 0; }
+}
+@media (max-width: 860px) {
+  :root .discover { grid-template-columns: minmax(0, 1fr); gap: 0; margin-bottom: var(--space-3); }
+  :root .discover__card { border-radius: 0; border-left: 0; border-right: 0; margin-top: -1px; }
+}
+.feed-layout__main { grid-template-columns: minmax(0, 1fr); }
