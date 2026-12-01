@@ -1,0 +1,138 @@
+/*
+ * HKBKCE Alumni Portal UI and UX Design Specification, applied.
+ * Loaded last: it settles the places where earlier layers used gold as a fill or set
+ * type larger than the spec's scale. Palette and type tokens live in tokens.css.
+ *   Navy #172554 identity · Indigo #4338CA actions · Hover #3730A3 · Tint #EEF2FF
+ *   Campus gold #B45309 / tint #FFFBEB (milestones, featured events only)
+ *   Page #F7F6F2 · Surface #FFFFFF · Text #172033 / #475569 · Divider #E2E8F0 · Input #64748B
+ */
+
+:root {
+  --font-heading: var(--font-serif), var(--font-ui);
+}
+@media (min-width: 900px) {
+  :root { --gutter: 24px; }
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, .page-title, .brand__name, [class*="__name"], .profile__name {
+  font-family: var(--font-heading);
+}
+.page-title,
+:root .wf-head h1 {
+  font-size: 1.625rem; /* 26 / 34 mobile */
+  line-height: 1.3077;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+@media (min-width: 900px) {
+  .page-title,
+  :root .wf-head h1 { font-size: 2rem; line-height: 1.25; } /* 32 / 40 */
+}
+h2 { font-size: 1.375rem; line-height: 1.3636; font-weight: 700; letter-spacing: 0; } /* 22 / 30 */
+h3, .card__title, [class*="card"] h3 { font-size: 1rem; line-height: 1.5; font-weight: 600; font-family: var(--font-ui); }
+.profile__name, .profile-head h1 { font-size: 1.75rem; line-height: 1.2857; font-weight: 700; } /* 28 / 36 */
+
+/* Navigation and buttons: 14 / 20, 600, sentence case. */
+.button, .pill-button, .lp-btn, .tab-bar a, .app-bar a, .site-nav a, .wf-tabs a {
+  font-size: 0.875rem;
+  line-height: 1.4286;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+/* Metadata and labels: 14 / 20, no shouting capitals. */
+.kicker, .lp-kicker { text-transform: none; letter-spacing: 0; font-size: 0.875rem; font-weight: 600; color: var(--color-gold-small); }
+.kicker::before { background: var(--color-gold-small); }
+
+/* ---------- Colour: gold stops being a fill ---------- */
+:root .app-bar {
+  border-bottom: 1px solid var(--color-line);
+  box-shadow: none;
+  background: var(--color-paper-raised);
+}
+:root .page-title::after,
+:root .wf-head h1::after {
+  width: 48px;
+  height: 3px;
+  background: var(--color-blue);
+}
+/* Counts, chosen tabs, the Post button, primary actions: action indigo, white text. */
+:root .wf-count,
+:root .tab-bar__post,
+:root .focus__ask-start .button--primary,
+:root .button--gold,
+:root .lp-tag {
+  background: var(--color-blue);
+  color: #fff;
+}
+:root .focus__ask-start .button--primary:hover,
+:root .button--gold:hover { background: #3730a3; }
+:root .wf-tabs a[aria-current="page"],
+:root .wf-tabs a[aria-current="true"] {
+  border-color: var(--color-blue);
+  background: #eef2ff;
+  color: #3730a3;
+}
+:root .focus--student { box-shadow: inset 4px 0 0 var(--color-blue); }
+:root .lp-for li:nth-child(1) .lp-for__icon { background: #172554; color: #fff; }
+:root .lp-for li:nth-child(3) .lp-for__icon { background: #b45309; color: #fff; }
+:root .lp-stat:nth-child(1) { border-top-color: #172554; }
+:root .lp-stat:nth-child(2) { border-top-color: #b45309; }
+:root .lp-stat:nth-child(1) .lp-stat__icon { background: #eef2ff; color: #4338ca; }
+:root .lp-stat:nth-child(2) .lp-stat__icon { background: #fffbeb; color: #b45309; }
+:root .lp-stat:nth-child(3) .lp-stat__icon { background: #f0fdf4; color: #166534; }
+:root .lp-stat:nth-child(3) { border-top-color: #166534; }
+:root .lp-stat:nth-child(4) { border-top-color: #b91c1c; }
+:root .lp-stat:nth-child(4) .lp-stat__icon { background: #fef2f2; color: #b91c1c; }
+:root .lp-kicker, :root .kicker, :root .lp-meet__text small, :root .h-count { color: var(--color-gold-small); }
+:root .lp-date small, :root .event-card__date small { background: #172554; }
+
+/* Icons: one calm set, indigo for interaction, navy for identity. */
+:root .icon.icon--home, :root .icon.icon--grid, :root .icon.icon--more,
+:root .icon.icon--search, :root .icon.icon--you, :root .icon.icon--share,
+:root .icon.icon--message, :root .icon.icon--comment, :root .icon.icon--mention { color: #4338ca; }
+:root .icon.icon--people, :root .icon.icon--connections, :root .icon.icon--everyone,
+:root .icon.icon--ask, :root .icon.icon--group { color: #4338ca; }
+:root .icon.icon--batch, :root .icon.icon--bell { color: #b45309; }
+:root .icon.icon--event { color: #172554; }
+:root .icon.icon--briefcase { color: #166534; }
+:root .icon.icon--logout { color: #b91c1c; }
+:root .button .icon.icon, :root .lp-btn .icon.icon, :root .pill-button .icon.icon,
+:root .tab-bar__post .icon.icon, :root .lp-for__icon .icon.icon, :root .lp-stat__icon .icon.icon,
+:root .wf-tag .icon.icon, :root .post__actions .icon.icon { color: inherit; }
+:root[data-theme="dark"] .icon.icon { color: #a5b4fc; }
+
+/* ---------- Cards, controls, forms ---------- */
+:root [class*="card"]:not(.card-motion) { border-radius: 12px; }
+.button { min-height: var(--tap-target); border-radius: 8px; }
+.button--primary { background: #4338ca; color: #fff; border-color: #4338ca; box-shadow: none; }
+.button--primary:hover { background: #3730a3; border-color: #3730a3; }
+.button--secondary { background: transparent; color: #4338ca; border: 1px solid #4338ca; }
+.button--secondary:hover { background: #eef2ff; }
+
+/* Inputs: a visible 1 px #64748B outline all round, persistent labels above. */
+.field input:not([type="checkbox"], [type="radio"], [type="file"]),
+.field select,
+.field textarea {
+  border: 1px solid var(--color-input);
+  border-radius: 8px;
+  min-height: var(--tap-target);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--color-blue); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+/* Status wears a label as well as a colour. */
+.field__error, [role="alert"] { color: var(--color-danger); }
+:root[data-theme="dark"] .button--primary { background: #6366f1; border-color: #6366f1; color: #fff; }
+:root[data-theme="dark"] .button--primary:hover { background: #818cf8; }
