@@ -37,7 +37,7 @@ function Head({ me, line }: { me: User; line: string }) {
   return (
     <header className="focus__head">
       <h2>
-        {greeting()}, {firstName(me.name)}.
+        {greeting()}, <span className="focus__name">{firstName(me.name)}</span>.
       </h2>
       <p>{line}</p>
     </header>

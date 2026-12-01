@@ -253,3 +253,9 @@ small, figcaption, .app-menu__item small, .discover__card small, .kicker, .lp-ki
 :root .focus h1, :root .focus h2, :root .focus__head h2 { font-size: 1.5rem; line-height: 1.3; text-transform: none; letter-spacing: 0; font-weight: 700; }
 :root .focus__head h2 { margin: 0 0 var(--space-2); }
 :root .wf-card h2, :root .side-box h2, :root .sheet h2 { margin-top: 0; }
+
+/* Home's greeting: "Good evening," in black, the member's name in orange (#C2410C, 5.2 : 1 on white). */
+:root .focus .focus__head h2 { color: #000000; }
+:root .focus .focus__head h2 .focus__name { color: #c2410c; }
+:root[data-theme="dark"] .focus .focus__head h2 { color: var(--color-ink); }
+:root[data-theme="dark"] .focus .focus__head h2 .focus__name { color: #fb923c; }
