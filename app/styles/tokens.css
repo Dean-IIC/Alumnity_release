@@ -8,7 +8,7 @@
  */
 :root {
   /* ---------- Colour ---------- */
-  --color-paper: #f7f6f2;
+  --color-paper: #ffffff;
   --color-paper-raised: #ffffff;
   --color-paper-glass: rgba(255, 255, 255, 0.85);
   /* Paper laid over a photo (an album's name band, a caption): ink-soft on it stays above
@@ -20,7 +20,7 @@
   --color-red: #172554; /* brand navy: headlines and titles */
   --color-blue: #4338ca; /* action indigo: primary actions, links, active navigation, focus */
   --color-blue-deep: #3730a3; /* action hover */
-  --color-gold: #eef2ff; /* was brand gold; now the indigo tint: selected filters, soft fills */
+  --color-gold: #ffffff; /* was brand gold; now the indigo tint: selected filters, soft fills */
   --color-gold-text: #b45309; /* gold for large text: 4.0 : 1 on paper (the brand gold is only 2.8) */
   /* Gold small enough to read: for labels in gold (5.6 : 1 on paper-raised). */
   --color-gold-small: #b45309; /* campus gold: milestone and featured labels */
@@ -31,16 +31,16 @@
   --color-navy: #172554;
   /* The reactions' stamps: a pale wash of each ink behind its drawing. */
   --color-wash-red: #fae7eb;
-  --color-wash-gold: #fffbeb;
-  --color-wash-blue: #eef2ff;
-  --color-wash-amber: #fffbeb;
+  --color-wash-gold: #ffffff;
+  --color-wash-blue: #ffffff;
+  --color-wash-amber: #ffffff;
   --color-ink-amber: #b45309; /* the Insightful stamp's ink and label: 6.1 : 1 */
   --color-fill-red: rgba(23, 37, 84, 0.08);
-  --color-fill-blue: rgba(67, 56, 202, 0.07); /* a seal's inner circle */
-  --color-seal-ground: #eef2ff; /* behind initials, where there's no photo */
-  --color-notice: #fffbeb; /* a notice from the college, pinned above the feed */
+  --color-fill-blue: rgba(67, 56, 202, 0.04); /* a seal's inner circle */
+  --color-seal-ground: #f1f5f9; /* behind initials, where there's no photo */
+  --color-notice: #ffffff; /* a notice from the college, pinned above the feed */
   --color-notice-edge: rgba(242, 169, 0, 0.55);
-  --color-band: #eef2ff; /* the band across the top of your card */
+  --color-band: #ffffff; /* the band across the top of your card */
   --color-bar: rgba(255, 255, 255, 0.97); /* the phone's tab bar, over the page */
   --color-error-on-night: #f0a59c;
   /* A real red, for errors and counts only (headings are navy, the college's). */
@@ -88,8 +88,8 @@
   --tracking-wordmark: -0.075em;
   --weight-regular: 400;
   --weight-medium: 500;
-  --weight-semibold: 600;
-  --weight-bold: 700;
+  --weight-semibold: 500;
+  --weight-bold: 600;
   --measure-body: 34ch; /* the hero's line */
   --measure-page: 46ch; /* an inner page's opening paragraph */
 
@@ -193,7 +193,7 @@
 /* Pages drawn for paper stay on paper, whatever the theme. */
 .force-light {
   color-scheme: light;
-  --color-paper: #f7f6f2;
+  --color-paper: #ffffff;
   --color-paper-raised: #ffffff;
   --color-paper-glass: rgba(255, 255, 255, 0.85);
   --color-paper-veil: rgba(255, 255, 255, 0.92);
@@ -203,22 +203,22 @@
   --color-red: #172554;
   --color-blue: #4338ca;
   --color-blue-deep: #3730a3;
-  --color-gold: #eef2ff;
+  --color-gold: #ffffff;
   --color-gold-text: #b45309;
   --color-gold-small: #b45309;
   --color-green: #166534;
   --color-wash-red: #fae7eb;
-  --color-wash-gold: #fffbeb;
-  --color-wash-blue: #eef2ff;
-  --color-wash-amber: #fffbeb;
+  --color-wash-gold: #ffffff;
+  --color-wash-blue: #ffffff;
+  --color-wash-amber: #ffffff;
   --color-wash-green: #e4f3ea;
   --color-ink-amber: #b45309;
   --color-fill-red: rgba(23, 37, 84, 0.08);
-  --color-fill-blue: rgba(67, 56, 202, 0.07);
-  --color-seal-ground: #eef2ff;
-  --color-notice: #fffbeb;
+  --color-fill-blue: rgba(67, 56, 202, 0.04);
+  --color-seal-ground: #f1f5f9;
+  --color-notice: #ffffff;
   --color-notice-edge: rgba(242, 169, 0, 0.55);
-  --color-band: #eef2ff;
+  --color-band: #ffffff;
   --color-bar: rgba(255, 255, 255, 0.97);
   --color-line: #e2e8f0;
   --color-border: #e2e8f0;
