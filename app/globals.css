@@ -16,3 +16,18 @@
 @import "./styles/colour.css";
 @import "./styles/dark.css";
 @import "./styles/spec.css";
+
+/*
+ * Type: Arial, then Helvetica, then the device's own sans-serif. The root is 14 px with 1.5
+ * line spacing, and every size is a multiple of it: 1rem = 14 px (body), 0.875rem = 12.25 px
+ * (tables, forms, descriptions), 0.75rem = 10.5 px (labels, captions), 1.25rem = 17.5 px
+ * (page titles), 2rem = 28 px up to ~40 px (login and display headings).
+ */
+html {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
