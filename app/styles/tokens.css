@@ -61,9 +61,9 @@
 
   /* ---------- Type ---------- */
   /* --font-sans and --font-serif are set by next/font in app/layout.tsx. */
-  --font-ui: var(--font-sans), Arial, sans-serif; /* IBM Plex Sans, the college site's face */
-  --font-voice: var(--font-serif), Georgia, serif; /* IBM Plex Sans Bold: headings (the college's, not a serif) */
-  --font-wordmark: var(--font-serif), var(--font-ui); /* DM Sans Bold: the "alumnity." logo only */
+  --font-ui: Arial, Helvetica, sans-serif; /* the one face; set on html in globals.css */
+  --font-voice: var(--font-ui);
+  --font-wordmark: var(--font-ui);
 
   --text-icon: 1rem; /* arrows and glyphs beside text */
   --text-icon-large: 1.25rem; /* arrows on their own, in round buttons */
@@ -71,13 +71,13 @@
   --text-label: 0.75rem; /* 12 px, uppercase and tracked */
   --text-small: 0.875rem; /* 14 px: navigation, notes, footer */
   --text-button: 0.875rem; /* 14 / 20 px */
-  --text-body: 1rem; /* 16 / 24 px */
+  --text-body: 1rem; /* 14 px (root is 14 px) */
   --text-caption: 1.375rem; /* 22 / 30 px: section headings */
-  --text-card: 1rem; /* 16 / 24 px, semibold: a card's title */
-  --text-title: clamp(1.5rem, 3vw, 2.5rem);
-  --text-display: clamp(3rem, 6vw, 6rem); /* 48–96 px */
-  --text-page-title: clamp(1.625rem, 2.4vw + 1rem, 2rem); /* 26 px mobile, 32 px desktop */
-  --text-display-narrow: clamp(2.6rem, 12.5vw, 4.5rem);
+  --text-card: 15px; /* a card's title */
+  --text-title: clamp(2rem, 3vw, 2.857rem); /* 28–40 px */
+  --text-display: clamp(2rem, 5vw, 2.857rem); /* 28–40 px */
+  --text-page-title: 1.25rem; /* 17.5 px */
+  --text-display-narrow: clamp(2rem, 9vw, 2.5rem);
 
   --leading-display: 0.98;
   --leading-snug: 1.1;
